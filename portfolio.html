@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NLP Course Portfolio — Ashwin V</title>
+<meta name="color-scheme" content="light dark" />
+<style>
+  :root{
+    --bg:#0b0c10;
+    --card:#121318;
+    --muted:#1a1c23;
+    --text:#e9edf1;
+    --sub:#acb4bf;
+    --accent:#7c93ff;
+    --accent-2:#5eead4;
+    --border:#262936;
+    --ring: rgba(124,147,255,.35);
+    --shadow: 0 10px 30px rgba(0,0,0,.35);
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f6f7fb;
+      --card:#fff;
+      --muted:#f1f4f9;
+      --text:#0b1220;
+      --sub:#5b6470;
+      --accent:#4f6cff;
+      --accent-2:#0ea5e9;
+      --border:#e6e9f2;
+      --ring: rgba(79,108,255,.25);
+      --shadow: 0 10px 25px rgba(16,24,40,.08);
+    }
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;scroll-behavior:smooth}
+  body{
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+    color:var(--text);
+    background: radial-gradient(1200px 600px at 10% -10%, rgba(124,147,255,.18), transparent 50%),
+               radial-gradient(900px 500px at 110% 10%, rgba(14,165,233,.14), transparent 50%),
+               var(--bg);
+    line-height:1.6;
+  }
+
+  /* Utilities */
+  .container{max-width:1120px; margin:auto; padding:0 16px}
+  .grid{display:grid; gap:16px}
+  .grid-2{grid-template-columns: repeat(2, minmax(0,1fr))}
+  .grid-3{grid-template-columns: repeat(3, minmax(0,1fr))}
+  @media (max-width: 960px){ .grid-2,.grid-3{grid-template-columns:1fr} }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+  }
+  .card-head{padding:18px 20px; border-bottom:1px solid var(--border)}
+  .card-title{margin:0; font-weight:600; font-size:16px; letter-spacing:.2px}
+  .card-body{padding:20px}
+
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:6px 10px; border-radius:999px;
+    border:1px solid var(--border); background:linear-gradient(180deg, var(--muted), transparent);
+    font-size:12px; color:var(--text)
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+    padding:10px 14px; border-radius:12px; border:1px solid var(--border);
+    background:linear-gradient(180deg, var(--muted), transparent);
+    color:var(--text); text-decoration:none; transition:transform .1s ease, box-shadow .2s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-outline{background:transparent}
+  .btn-ghost{background:transparent; border-color:transparent}
+  .btn-accent{border-color:transparent; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:white}
+  .kpi{display:inline-flex; align-items:center; gap:6px; background:var(--muted); padding:6px 10px; border-radius:12px; font-size:12px; border:1px solid var(--border)}
+  .muted{color:var(--sub)}
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .spacer{height:8px}
+  .section{padding:56px 0}
+  .h2{font-size:24px; font-weight:700; letter-spacing:.2px; margin:0 0 6px}
+  .h2-sub{margin:0; color:var(--sub); font-size:14px}
+  .iconbox{display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; background:var(--muted); border-radius:12px; margin-right:12px; border:1px solid var(--border)}
+  .list{margin:0; padding-left:18px}
+  .list li{margin:6px 0}
+  .pill{display:flex; align-items:center; gap:10px}
+  .anchor{color:inherit; text-decoration:none; border-bottom:1px dashed var(--border)}
+  .anchor:hover{color:var(--accent)}
+  .divider{height:1px; background:var(--border); margin:12px 0}
+  .ring{box-shadow: 0 0 0 6px var(--ring)}
+  .rounded{border-radius:14px}
+
+  /* Header */
+  .header{
+    position:sticky; top:0; backdrop-filter:saturate(140%) blur(8px);
+    background: color-mix(in oklab, var(--bg), transparent 25%);
+    border-bottom:1px solid var(--border); z-index:50;
+  }
+  .header-wrap{display:flex; justify-content:space-between; align-items:center; padding:12px 0}
+  .logo{display:flex; align-items:center; gap:10px}
+  .logo .spark{font-size:18px}
+  .title{margin:0; font-size:20px; font-weight:700}
+  .subtitle{margin:0; color:var(--sub); font-size:12px}
+
+  /* Contents sidebar card */
+  .contents ul{list-style:none; padding:0; margin:0}
+  .contents li{margin:0}
+  .contents button{
+    width:100%; text-align:left; padding:10px 12px; border-radius:12px;
+    border:1px solid var(--border); background:transparent; color:var(--text);
+    display:flex; align-items:center; justify-content:space-between; gap:8px; cursor:pointer;
+  }
+  .contents button:hover{background:var(--muted)}
+
+  /* Footer */
+  footer{border-top:1px solid var(--border)}
+  .footer-wrap{display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 0}
+  @media (max-width:640px){ .footer-wrap{flex-direction:column; align-items:flex-start} }
+
+  /* Pretty bullets for lists in cards */
+  .pretty li{margin:10px 0; position:relative; list-style:none; padding-left:22px}
+  .pretty li::before{
+    content:""; position:absolute; left:0; top:.6em; width:10px; height:10px; border-radius:50%;
+    background: radial-gradient(circle at 30% 30%, var(--accent), var(--accent-2));
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent), transparent 80%);
+  }
+
+  /* Print */
+  @media print{
+    .header, .no-print{display:none !important}
+    body{background:white}
+    .card{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-wrap">
+      <div class="logo">
+        <div class="iconbox ring" aria-hidden="true">✨</div>
+        <div>
+          <h1 class="title">NLP Course Portfolio</h1>
+          <p class="subtitle">Natural Language Processing — Course Journey, Objectives & Achievements</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+        <a class="btn btn-ghost" href="mailto:you@example.com">✉️ Email</a>
+        <a class="btn btn-ghost" href="https://github.com/your-handle" target="_blank" rel="noreferrer">🐙 GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="section">
+    <div class="container">
+      <div class="card">
+        <div class="card-body">
+          <div class="grid grid-2" style="align-items:center">
+            <div>
+              <div class="pill muted">
+                🎓 <span>Your University / Platform</span>
+                <span class="muted">•</span>
+                📅 <span>Aug 2025 – Nov 2025</span>
+              </div>
+              <h2 style="margin:10px 0 6px; font-size:30px; letter-spacing:.2px;">Ashwin V</h2>
+              <p class="muted" style="max-width:720px">
+                Highlights: Text Processing • Parsing • Semantics • Transformers (BERT/RoBERTa) • Applications
+              </p>
+
+              <div class="chips" style="margin-top:14px">
+                <span class="badge">Python</span>
+                <span class="badge">Pandas</span>
+                <span class="badge">NumPy</span>
+                <span class="badge">scikit-learn</span>
+                <span class="badge">spaCy</span>
+                <span class="badge">NLTK</span>
+                <span class="badge">Hugging Face</span>
+                <span class="badge">PyTorch</span>
+                <span class="badge">Transformers</span>
+                <span class="badge">BERT</span>
+                <span class="badge">RAG</span>
+                <span class="badge">Vector DBs</span>
+                <span class="badge">LangChain</span>
+                <span class="badge">LlamaIndex</span>
+                <span class="badge">FastAPI</span>
+                <span class="badge">Streamlit</span>
+              </div>
+            </div>
+
+            <!-- Contents -->
+            <nav>
+              <div class="card contents">
+                <div class="card-head"><h3 class="card-title">📘 Contents</h3></div>
+                <div class="card-body">
+                  <ul class="grid">
+                    <li><button onclick="jump('intro')">Introduction <span>›</span></button></li>
+                    <li><button onclick="jump('about')">About <span>›</span></button></li>
+                    <li><button onclick="jump('concepts')">Key Concepts <span>›</span></button></li>
+                    <li><button onclick="jump('objectives')">Objectives <span>›</span></button></li>
+                    <li><button onclick="jump('resources')">Resources <span>›</span></button></li>
+                    <li><button onclick="jump('achievements')">Achievements <span>›</span></button></li>
+                    <li><button onclick="jump('reflections')">Reflections <span>›</span></button></li>
+                    <li><button onclick="jump('future')">Future Plan <span>›</span></button></li>
+                  </ul>
+                </div>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Introduction -->
+  <section id="intro" class="section">
+    <div class="container">
+      <div class="iconbox" aria-hidden="true">📖</div>
+      <h2 class="h2">Introduction</h2>
+      <p class="h2-sub">Course overview and personal motivation</p>
+      <div class="spacer"></div>
+
+      <div class="card">
+        <div class="card-body">
+          <p>
+            This portfolio documents my journey through <strong>21CSE356T — NATURAL LANGUAGE PROCESSING</strong>.
+            It highlights key concepts mastered, measurable achievements, and the resources that guided my learning.
+          </p>
+          <p>
+            I enrolled to build a rigorous foundation in core NLP (from word-level analysis and parsing to semantics
+            and discourse) and to gain hands-on experience with modern transformer models for real-world applications
+            like question answering, summarization, and semantic search.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="iconbox" aria-hidden="true">📚</div>
+      <h2 class="h2">About the Course</h2>
+      <p class="h2-sub">Scope, goals, and tools</p>
+      <div class="spacer"></div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Learning Goals</h3></div>
+          <div class="card-body">
+            <ul class="pretty">
+              <li>Understand the NLP pipeline: data → preprocessing → modeling → evaluation → deployment.</li>
+              <li>Compare classical ML vs transformer-based approaches.</li>
+              <li>Practice systematic error analysis and model debugging.</li>
+              <li>Ship small demos with clear READMEs and model cards.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Tech & Libraries</h3></div>
+          <div class="card-body">
+            <div class="chips">
+              <span class="badge">Python</span>
+              <span class="badge">Pandas</span>
+              <span class="badge">NumPy</span>
+              <span class="badge">scikit-learn</span>
+              <span class="badge">spaCy</span>
+              <span class="badge">NLTK</span>
+              <span class="badge">Hugging Face</span>
+              <span class="badge">PyTorch</span>
+              <span class="badge">Transformers</span>
+              <span class="badge">BERT</span>
+              <span class="badge">RAG</span>
+              <span class="badge">Vector DBs</span>
+              <span class="badge">LangChain</span>
+              <span class="badge">LlamaIndex</span>
+              <span class="badge">FastAPI</span>
+              <span class="badge">Streamlit</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Key Concepts -->
+  <section id="concepts" class="section">
+    <div class="container">
+      <div class="iconbox" aria-hidden="true">✨</div>
+      <h2 class="h2">Key Concepts Learned</h2>
+      <p class="h2-sub">Snapshots of what I mastered</p>
+      <div class="spacer"></div>
+
+      <div class="grid grid-3">
+        <!-- Card -->
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Word-Level Analysis</h3></div>
+          <div class="card-body">
+            <ul class="list">
+              <li>Regular Expressions</li>
+              <li>Tokenization, Stemming, Lemmatization</li>
+              <li>TF/IDF • N-grams • Smoothing</li>
+              <li>POS Tagging • NER</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Syntax</h3></div>
+          <div class="card-body">
+            <ul class="list">
+              <li>Context-Free Grammars & Rules</li>
+              <li>Top-Down / Bottom-Up / CKY / Earley</li>
+              <li>Dependency Parsing</li>
+              <li>PCFGs & Ambiguity</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Semantics & Discourse</h3></div>
+          <div class="card-body">
+            <ul class="list">
+              <li>Representing Meaning • Word Senses</li>
+              <li>WSD • Word2Vec/CBOW/Skip-gram • GloVe</li>
+              <li>Discourse Segmentation & Coherence</li>
+              <li>Reference & Coreference Resolution</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Language Models</h3></div>
+          <div class="card-body">
+            <ul class="list">
+              <li>RNN • LSTM • Attention</li>
+              <li>Transformers • Self/Multi-Head Attention</li>
+              <li>BERT • RoBERTa</li>
+              <li>Fine-tuning for Classification & Generation</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Applications</h3></div>
+          <div class="card-body">
+            <ul class="list">
+              <li>Chatbots (Retrieval & Conversation)</li>
+              <li>Information Extraction & Retrieval</li>
+              <li>Semantic Search • QA</li>
+              <li>Summarization • Machine Translation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Objectives -->
+  <section id="objectives" class="section">
+    <div class="container">
+      <div class="iconbox" aria-hidden="true">🎯</div>
+      <h2 class="h2">Course Objectives</h2>
+      <p class="h2-sub">What this course aims to achieve</p>
+      <div class="spacer"></div>
+
+      <div class="card">
+        <div class="card-body">
+          <ul class="pretty">
+            <li>Understand fundamentals of natural language processing and perform word-level analysis.</li>
+            <li>Learn syntactic processing including probabilistic context-free grammars (PCFGs).</li>
+            <li>Explore approaches to semantics and discourse analysis in NLP.</li>
+            <li>Develop and evaluate models using transfer/transformer-based learning for downstream tasks.</li>
+            <li>Implement end-to-end NLP applications with appropriate evaluation.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Resources -->
+  <section id="resources" class="section">
+    <div class="container">
+      <div class="iconbox" aria-hidden="true">📚</div>
+      <h2 class="h2">Learning Resources</h2>
+      <p class="h2-sub">Texts, online references, and tools</p>
+      <div class="spacer"></div>
+
+      <div class="card">
+        <div class="card-body">
+          <ul class="pretty">
+            <li>Daniel Jurafsky &amp; James H. Martin, <em>Speech and Language Processing</em>, 2nd Ed.</li>
+            <li>C. Manning &amp; H. Schütze, <em>Foundations of Statistical Natural Language Processing</em>.</li>
+            <li>James Allen, <em>Natural Language Understanding</em>, 2nd Ed.</li>
+            <li>Denis Rothman, <em>Transformers for Natural Language Processing</em>, 2021.</li>
+            <li>Stanford GloVe paper and Word2Vec tutorials (for embeddings background).</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section id="achievements" class="section">
+    <div class="container">
+      <div class="iconbox" aria-hidden="true">🏆</div>
+      <h2 class="h2">Achievements &amp; Highlights</h2>
+      <p class="h2-sub">Milestones from the course</p>
+      <div class="spacer"></div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="card-body">
+            <div class="pill"><span class="badge">Top 5%</span> <span>in course leaderboard</span></div>
+            <div class="divider"></div>
+            <p class="muted">Consistently high evaluation scores across weekly assessments.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <div class="pill"><span class="badge">Top 10%</span> <span>Kaggle: NLP Disaster Tweets</span></div>
+            <div class="divider"></div>
+            <p class="muted">Robust baseline with strong generalization and error analysis.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <div class="pill"><span class="badge">🚀 Shipped</span> <span>Streamlit + FastAPI demo</span></div>
+            <div class="divider"></div>
+            <p class="muted">BERT-powered text classification demo app.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Reflections -->
+  <section id="reflections" class="section">
+    <div class="container">
+      <div class="iconbox" aria-hidden="true">📝</div>
+      <h2 class="h2">Reflections &amp; Challenges</h2>
+      <p class="h2-sub">What I learned beyond the metrics</p>
+      <div class="spacer"></div>
+
+      <div class="card">
+        <div class="card-body">
+          <ul class="pretty">
+            <li>Error analysis &gt; extra training epochs for practical gains.</li>
+            <li>Clear labeling guidelines drastically improve NER performance.</li>
+            <li>Balancing F1 with latency is key for production readiness.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Future -->
+  <section id="future" class="section">
+    <div class="container">
+      <div class="iconbox" aria-hidden="true">🔮</div>
+      <h2 class="h2">Future Plan</h2>
+      <p class="h2-sub">How I’ll build on this</p>
+      <div class="spacer"></div>
+
+      <div class="card">
+        <div class="card-body">
+          <ul class="pretty">
+            <li>Multilingual emotion detection with XLM-R.</li>
+            <li>RAG QA over PDFs with a robust eval harness.</li>
+            <li>Contribute model/dataset cards to open source.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-wrap">
+      <span>© <span id="year"></span> Ashwin V. All rights reserved.</span>
+      <span>21CSE356T — NATURAL LANGUAGE PROCESSING • Instructor: Instructor Name</span>
+    </div>
+  </footer>
+
+<script>
+  // year
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // smooth jump
+  function jump(id){
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+</script>
+</body>
+</html>
